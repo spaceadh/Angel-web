@@ -649,3 +649,18 @@ When completing any modification, task, or iteration in this codebase, the agent
 - **Files Modified / Created:** `lib/tools/index.ts` (entry removed, so it is gone from the hub, sitemap, llms.txt and "more tools"), `app/tools/website-cost-calculator/` (Deleted), `next.config.ts` (temporary 307 redirect from `/tools/website-cost-calculator` to `/pricing`)
 - **Key Decisions & Implementation Details:** `components/tools/website-calculator.tsx` is kept (now unused) so it can be corrected and brought back. To restore it, re-add the registry entry and the page (from git history: commit 1904ab6), and remove the redirect.
 - **Verification & Status:** `pnpm build` and tsc pass; /tools lists 3 tools.
+
+### [2026-12-04 12:00:00 +03:00] — Claude Opus 5.5 / Claude Code (Homepage hero: real work replaces AI image)
+
+- **Timestamp:** 2026-12-04T12:00:00+03:00
+- **Model / Assistant:** Claude Opus 5.5 (Claude Code)
+- **Role:** Lead Engineer / UI
+- **Task / Scope:** Feedback said the AI-generated hero image (suited model, logo on mug and laptop) was a turn-off. Replaced it with real client work on the brand shapes.
+- **Files Modified / Created:**
+  - `components/home/home-page.tsx` (Updated — hero art is now the Neighbourhood Cocktails laptop (back), the Beads World Africa laptop (front) and a phone playing the BWA "Design your own" clip, on yellow/blue/coral blobs; each laptop has a chip linking to its case study; `hero-visual.webp` import removed)
+  - `components/home/home-page.module.css` (Updated — `.heroPhoto` replaced by `.heroDevice`, `.heroBack`, `.heroFront`, `.heroChip`, `.heroPhone`; tablet and phone layouts)
+- **Key Decisions & Implementation Details:**
+  - Digitally Sly was left out because its case study is "In development" and uses placeholder photography.
+  - The clip reuses `CaseMedia`: muted, plays only while on screen, not for reduced-motion users, `preload="none"`, so it does not compete with the headline.
+  - Below 560px only the BWA laptop and the phone show. `assets/hero-visual.webp` is no longer imported (kept on disk; safe to delete).
+- **Verification & Status:** `tsc --noEmit` clean; eslint shows only the existing `<img>` warnings. Checked on the dev server at 1440px, 820px and 375px: no horizontal overflow, clip plays, chips link to both case studies, no console errors. Not committed or deployed.

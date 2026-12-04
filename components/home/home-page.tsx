@@ -1,6 +1,6 @@
 import Link from "next/link";
 import brandShowcase from "@/assets/why-malaika-image.webp";
-import heroVisual from "@/assets/hero-visual.webp";
+import { CaseMedia } from "@/components/work/case-media";
 import workBeads from "@/assets/beads-world/beads-world-africa-logo.png";
 import workDigitally from "@/assets/digitally-sly/digitaly-sly-logo.png";
 import workNeighborhood from "@/assets/neighbourhood-cocktails/neighbourhood-cocktails-logo.png";
@@ -169,14 +169,51 @@ export function HomePage() {
             {/* </span> */}
           </div>
           <div className={styles.heroArt}>
-            <img
-              className={styles.heroPhoto}
-              src={heroVisual.src}
-              alt="Malaika Studios digital presence visual"
-              width="736"
-              height="914"
-              fetchPriority="high"
-            />
+            <div className={`${styles.blob} ${styles.b1}`} aria-hidden="true" />
+            <div className={`${styles.blob} ${styles.b2}`} aria-hidden="true" />
+            <div className={`${styles.blob} ${styles.b3}`} aria-hidden="true" />
+            <figure className={`${styles.heroDevice} ${styles.heroBack}`}>
+              <img
+                src="/work/neighborhood-cocktails/home.webp"
+                alt="Neighbourhood Cocktails website homepage, built by Malaika Studios"
+                width="2268"
+                height="1304"
+                loading="eager"
+              />
+              <Link
+                className={styles.heroChip}
+                href="/our-work/work/neighborhood-cocktails"
+              >
+                Neighbourhood Cocktails · Bookings site <FaArrowRight />
+              </Link>
+            </figure>
+            <figure className={`${styles.heroDevice} ${styles.heroFront}`}>
+              <img
+                src="/work/beads-world-africa/home.webp"
+                alt="Beads World Africa online shop homepage, built by Malaika Studios"
+                width="2504"
+                height="1438"
+                fetchPriority="high"
+              />
+              <Link
+                className={styles.heroChip}
+                href="/our-work/work/beads-world-africa"
+              >
+                Beads World Africa · Online shop <FaArrowRight />
+              </Link>
+            </figure>
+            <div className={styles.heroPhone}>
+              <CaseMedia
+                media={{
+                  src: "/work/beads-world-africa/design-your-own.mp4",
+                  poster: "/work/beads-world-africa/design-your-own-poster.webp",
+                  alt: "Beads World Africa bracelet builder on a phone, ending in Send on WhatsApp",
+                  device: "phone",
+                  width: 664,
+                  height: 1352,
+                }}
+              />
+            </div>
           </div>
           <div className={styles.scrollNote}>Scroll to explore ↓</div>
         </section>
