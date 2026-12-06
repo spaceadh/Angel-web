@@ -9,6 +9,7 @@ declare global {
     fbq?: (...args: unknown[]) => void;
     _fbq?: (...args: unknown[]) => void;
     Brevo?: unknown[];
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
   }
 }
 
@@ -18,6 +19,8 @@ const consentKey = "malaika-analytics-consent";
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-XHNJHFGC3B";
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const brevoClientKey = "v2b1m4jxleys2rcw6pf0bfqb";
+// Microsoft Clarity project ID (public, like the GA ID).
+const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || "zotfuo1lnm";
 let gaInitialised = false;
 let marketingInitialised = false;
 let analyticsReady = false;
@@ -69,7 +72,10 @@ export function isAnalyticsReady() {
   return analyticsReady;
 }
 
-/** Meta Pixel and Brevo identify visitors, so they only load after consent. */
+/**
+ * Meta Pixel, Brevo and Microsoft Clarity (session recordings and heatmaps)
+ * identify or record visitors, so they only load after consent.
+ */
 function initialiseMarketing() {
   if (marketingInitialised) return;
   marketingInitialised = true;
@@ -113,6 +119,20 @@ function initialiseMarketing() {
   window.Brevo = window.Brevo || [];
   window.Brevo.push(["init", { client_key: brevoClientKey }]);
   loadScript("malaika-brevo", "https://cdn.brevo.com/js/sdk-loader.js");
+
+  if (clarityId && !window.clarity) {
+    const queue: unknown[] = [];
+    const clarity = Object.assign(
+      (...args: unknown[]) => {
+        queue.push(args);
+      },
+      { q: queue },
+    );
+    window.clarity = clarity;
+    // Tell Clarity the visitor has agreed, so it may set its cookies.
+    window.clarity("consent");
+    loadScript("malaika-clarity", `https://www.clarity.ms/tag/${clarityId}`);
+  }
 }
 
 export function hasAnalyticsConsent() {
@@ -214,6 +234,8 @@ export function ConsentAndAnalytics() {
     } else if (choice === "denied") {
       window.gtag?.("consent", "update", { analytics_storage: "denied" });
       window.fbq?.("consent", "revoke");
+      // Clears Clarity's cookies if it was loaded earlier in this visit.
+      window.clarity?.("consent", false);
     }
   }, [choice]);
 

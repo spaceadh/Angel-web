@@ -42,6 +42,11 @@ export default function PrivacyPage() {
             conversation. They load only after you accept, and stop if you
             change your choice to &quot;Only essential&quot;.
           </p>
+          <p>
+            Microsoft Clarity shows us how people use our pages, through
+            heatmaps and recordings of clicks and scrolling, so we can fix
+            confusing parts. It also loads only after you accept analytics.
+          </p>
           <h2>Your choices</h2>
           <p>
             You can accept or refuse optional analytics from the cookie notice.

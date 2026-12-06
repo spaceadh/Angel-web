@@ -248,7 +248,7 @@ export const services: readonly Service[] = [
       ],
     ],
     pricing: ["email", "growth"],
-    caseStudies: ["beads-world-africa", "neighborhood-cocktails"],
+    caseStudies: ["kumbusha", "beads-world-africa", "neighborhood-cocktails"],
     faqs: [
       [
         "What can be automated on WhatsApp?",

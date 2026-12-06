@@ -664,3 +664,29 @@ When completing any modification, task, or iteration in this codebase, the agent
   - The clip reuses `CaseMedia`: muted, plays only while on screen, not for reduced-motion users, `preload="none"`, so it does not compete with the headline.
   - Below 560px only the BWA laptop and the phone show. `assets/hero-visual.webp` is no longer imported (kept on disk; safe to delete).
 - **Verification & Status:** `tsc --noEmit` clean; eslint shows only the existing `<img>` warnings. Checked on the dev server at 1440px, 820px and 375px: no horizontal overflow, clip plays, chips link to both case studies, no console errors. Not committed or deployed.
+
+### [2026-12-06 15:40:00 +03:00] — Claude Opus 5.5 / Claude Code (Kumbusha case study, Microsoft Clarity)
+
+- **Timestamp:** 2026-12-06T15:40:00+03:00
+- **Model / Assistant:** Claude Opus 5.5 (Claude Code)
+- **Role:** Lead Engineer / Editor
+- **Task / Scope:** The owner asked for case studies of client sites and picked only Kumbusha / Tena CRM from the projects on disk (Somafix, Bewama, Imara Tools, Kairi Travels, Black Carbon, myspace.co.ke and Jaza Africa were offered and not chosen). Also added the owner's Microsoft Clarity snippet behind consent.
+- **Files Modified / Created:**
+  - `content/case-studies/kumbusha.ts` (Created), `content/case-studies/index.ts`, `content/case-studies/types.ts` (`kumbusha` artwork)
+  - `components/work/artwork.ts`, `assets/kumbusha/kumbusha-card.webp` (Created — card crop of the hero photo)
+  - `public/work/kumbusha/home.webp`, `dashboard.webp`, `tena.webp` (Created from `MalaikaStudios/clients-work-website-images/{kumbusha,tena}`)
+  - `components/work/work.module.css` (Our Work grid 3 → 2 columns, so four projects make a 2×2 grid)
+  - `content/services.ts` (WhatsApp/CRM service lists Kumbusha first)
+  - `components/analytics/consent-and-analytics.tsx` (Clarity `zotfuo1lnm` loads in `initialiseMarketing()` only after "Accept analytics", calls `clarity('consent')`; `clarity('consent', false)` on decline; `NEXT_PUBLIC_CLARITY_ID` override)
+  - `app/privacy/page.tsx` (Clarity paragraph)
+- **Key Decisions & Implementation Details:**
+  - The automation steps were checked against `HailMary/Kumbusha-Backend`:
+    - `reminderScheduler.js`: a daily 08:00 Africa/Nairobi job.
+    - `remindersQueue`: messages go through a BullMQ queue.
+    - `reminderConversationService.js`: the manager gets a WhatsApp message, and vendor order drafts are created from replies.
+    - `walletService.js`: each message is charged to the wallet and refunded on failure, with M-Pesa top-ups.
+  - The live site's testimonials and its "94%" statistic were not used, because neither could be verified.
+  - Names in the dashboard screenshot are blurred. No headless browser was available, so stored screenshots were used instead of fresh captures; the Kumbusha home shot shows a logged-in nav.
+  - The Kumbusha backend is hosted on rotsi.co.ke, so this may be an in-house product rather than client work. The copy says "built", not "for a client".
+  - Tena has no live domain, so the case study only describes it as running on the same engine.
+- **Verification & Status:** `tsc --noEmit` and eslint clean; `pnpm build` passes (4 case study pages). On the dev server at 1440px and 375px: no overflow, no broken images, no console errors. Clarity is absent before consent; after Accept, `clarity.ms/tag/zotfuo1lnm` loads and sends collect requests. Not committed or deployed.

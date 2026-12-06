@@ -1,4 +1,4 @@
-export type WorkArtwork = "cocktails" | "beads" | "digitally-sly";
+export type WorkArtwork = "cocktails" | "beads" | "digitally-sly" | "kumbusha";
 
 export type CaseStudyCard = {
   icon: string;

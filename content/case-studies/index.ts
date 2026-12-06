@@ -1,5 +1,6 @@
 import { beadsWorldAfrica } from "./beads-world-africa";
 import { digitallySly } from "./digitally-sly";
+import { kumbusha } from "./kumbusha";
 import { neighborhoodCocktails } from "./neighborhood-cocktails";
 
 export type {
@@ -13,6 +14,7 @@ export type {
 export const caseStudies = [
   neighborhoodCocktails,
   beadsWorldAfrica,
+  kumbusha,
   digitallySly,
 ] as const;
 
