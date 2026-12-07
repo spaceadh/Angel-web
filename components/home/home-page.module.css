@@ -119,6 +119,14 @@
 .eyebrow {
   color: var(--muted);
 }
+/* Keyword line inside the hero H1, styled like the eyebrow it replaced. */
+.hero h1 .heroKeyword {
+  display: block;
+  margin: -17px 0 17px;
+  font-family: var(--body);
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+}
 .hero h1 {
   font-family: var(--display);
   font-size: clamp(67px, 7.3vw, 108px);

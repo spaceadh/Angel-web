@@ -8,7 +8,7 @@ import { absoluteUrl, defaultOgImage } from "@/lib/site";
 const slug = "mpesa-charges-calculator";
 const title = "M-Pesa Charges Calculator 2026: Till, Pochi & Send Money";
 const description =
-  "Type an amount and see the M-Pesa charge on a Buy Goods Till, Pochi la Biashara, send money and withdrawal, and what your business keeps. Safaricom's current tariffs.";
+  "See the M-Pesa charge on a Buy Goods Till, Pochi la Biashara, send money and withdrawal, and what your business keeps, from Safaricom's tariffs.";
 
 export const metadata: Metadata = {
   title,

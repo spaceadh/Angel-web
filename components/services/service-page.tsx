@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa6";
 import { fillPrices, services, type Service } from "@/content/services";
+import { industries } from "@/content/industries";
+import { Breadcrumbs, breadcrumbSchema } from "@/components/seo/breadcrumbs";
 import { getCaseStudy } from "@/content/case-studies";
 import { HomeFooter } from "@/components/home/home-footer";
 import { HomeNavigation } from "@/components/home/home-navigation";
@@ -18,8 +20,30 @@ import { getAllPosts } from "@/lib/blog";
 import { absoluteUrl, site } from "@/lib/site";
 import styles from "./service-page.module.css";
 
-export function ServicePage({ service }: { service: Service }) {
-  const serviceUrl = absoluteUrl(`/services/${service.slug}`);
+/** Where a related slug lives: a service or an industry page. */
+function relatedLink(slug: string) {
+  const service = services.find((other) => other.slug === slug);
+  if (service) return { ...service, href: `/services/${slug}` };
+  const industry = industries.find((other) => other.slug === slug);
+  return industry ? { ...industry, href: `/industries/${slug}` } : null;
+}
+
+export function ServicePage({
+  service,
+  basePath = "/services",
+}: {
+  service: Service;
+  /** "/services" or "/industries". */
+  basePath?: "/services" | "/industries";
+}) {
+  const path = `${basePath}/${service.slug}`;
+  const serviceUrl = absoluteUrl(path);
+  const crumbs = [
+    { name: "Home", href: "/" },
+    { name: "What we do", href: "/what-we-do" },
+    { name: service.title, href: path },
+  ];
+  const placement = `${basePath === "/industries" ? "industry" : "service"}_${service.slug}`;
   const pricing = service.pricing.map((key) => ({
     offering: OFFERINGS.find((offering) => offering.key === key)!,
     configs: getPricingConfigs(key, "starter"),
@@ -34,7 +58,11 @@ export function ServicePage({ service }: { service: Service }) {
     question,
     answer: fillPrices(answer),
   }));
-  const otherServices = services.filter(({ slug }) => slug !== service.slug);
+  const otherServices = service.related
+    ? service.related.flatMap((slug) => relatedLink(slug) ?? [])
+    : services
+        .filter(({ slug }) => slug !== service.slug)
+        .map((other) => ({ ...other, href: `/services/${other.slug}` }));
   // Guides written for this service first, then the newest posts, so every
   // service page links into the blog (and passes it authority).
   const allPosts = getAllPosts();
@@ -78,32 +106,19 @@ export function ServicePage({ service }: { service: Service }) {
                   acceptedAnswer: { "@type": "Answer", text: faq.answer },
                 })),
               },
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  { name: "Home", item: site.url },
-                  { name: "What we do", item: absoluteUrl("/what-we-do") },
-                  { name: service.title, item: serviceUrl },
-                ].map((crumb, index) => ({
-                  "@type": "ListItem",
-                  position: index + 1,
-                  ...crumb,
-                })),
-              },
+              breadcrumbSchema(crumbs, site.url),
             ],
           }}
         />
         <section className={styles.hero}>
           <div className={styles.container}>
+            <Breadcrumbs items={crumbs} />
             <h1>
               <span className={styles.kicker}>{service.heading}</span>
               {service.hero}
             </h1>
             <p className={styles.lede}>{service.introduction}</p>
-            <MatchLink
-              placement={`service_${service.slug}`}
-              className={styles.cta}
-            >
+            <MatchLink placement={placement} className={styles.cta}>
               Calculate Scope &amp; Pricing →
             </MatchLink>
           </div>
@@ -251,7 +266,7 @@ export function ServicePage({ service }: { service: Service }) {
           <ul className={styles.otherServices}>
             {otherServices.map((other) => (
               <li key={other.slug}>
-                <Link href={`/services/${other.slug}`}>
+                <Link href={other.href}>
                   {other.heading} <FaArrowRight />
                 </Link>
               </li>

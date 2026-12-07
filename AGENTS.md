@@ -690,3 +690,56 @@ When completing any modification, task, or iteration in this codebase, the agent
   - The Kumbusha backend is hosted on rotsi.co.ke, so this may be an in-house product rather than client work. The copy says "built", not "for a client".
   - Tena has no live domain, so the case study only describes it as running on the same engine.
 - **Verification & Status:** `tsc --noEmit` and eslint clean; `pnpm build` passes (4 case study pages). On the dev server at 1440px and 375px: no overflow, no broken images, no console errors. Clarity is absent before consent; after Accept, `clarity.ms/tag/zotfuo1lnm` loads and sends collect requests. Not committed or deployed.
+
+### [2026-12-07 13:00:00 +03:00] — Claude Opus 5.5 / Claude Code (SEO-BRIEF.md: audit, fixes, four service pages, mobile contact bar)
+
+- **Timestamp:** 2026-12-07T13:00:00+03:00
+- **Model / Assistant:** Claude Opus 5.5 (Claude Code)
+- **Role:** SEO / Lead Engineer
+- **Task / Scope:** Worked through the owner's `SEO-BRIEF.md`:
+  - audited the live site and code (`SEO-AUDIT.md`);
+  - filled §0 of the brief from the codebase;
+  - fixed the technical gaps;
+  - added four service pages the owner confirmed they sell;
+  - added a mobile WhatsApp/Call bar.
+- **Files Modified / Created:**
+  - `SEO-AUDIT.md` (Created), `SEO-BRIEF.md` (§0 filled)
+  - `next.config.ts` (security headers), `app/sitemap.ts` (`/privacy`), `components/pricing/pricing-page.tsx` (`offeredBy` → `#organization`)
+  - `app/page.tsx` (homepage title + description), `components/home/home-page.tsx`, `home-page.module.css` (keyword line inside the H1, replacing the eyebrow)
+  - `app/pricing/page.tsx`, `app/match/page.tsx`, `app/our-work/page.tsx`, `app/what-we-do/why-malaika/page.tsx`, `app/tools/page.tsx`, `app/tools/mpesa-charges-calculator/page.tsx`, `app/tools/whatsapp-link-generator/page.tsx`, `content/case-studies/neighborhood-cocktails.ts`, `content/case-studies/kumbusha.ts` (titles/descriptions ≤ ~160 chars)
+  - `content/services.ts` (4 new services, `related` field on every service), `components/services/service-page.tsx` (uses `related`)
+  - `components/analytics/tracked-links.tsx` (`TrackedPhoneLink`, `phone_click`), `components/home/home-footer.tsx` (tracked email/phone, new service links)
+  - `components/contact/mobile-contact-bar.tsx` (Created), `app/layout.tsx`, `app/globals.css`
+- **Key Decisions & Implementation Details:**
+  - The `/services/…` URLs were kept to avoid redirects and a ranking dip. The brief's keywords went into titles, H1s and intros instead.
+  - The new pages carry no invented prices or client claims:
+    - M-Pesa, maintenance and custom software say "quoted per project".
+    - Redesign uses the website packages (TODO for the owner).
+    - Kumbusha's STK Push top-ups were checked in `Kumbusha-Backend/utils/kumbushaMpesaWallet.js` (`stkpush/v1/processrequest`).
+  - Owner-input items are code comments (`// TODO: owner to confirm`) and never render on the page.
+  - The mobile bar is hidden on `/match`. The cookie banner moves above it on phones.
+- **Verification & Status:**
+  - `tsc` and eslint clean; `pnpm build` passes.
+  - On the dev server, 9 key pages were checked: all 200, one H1 each, JSON-LD parses, no "TODO" text on any page, no console errors. The mobile bar was checked at 375px (48px buttons, no overflow). Headers and sitemap entries confirmed.
+  - Lighthouse not run: the PageSpeed API quota was exhausted and there is no local Chrome.
+  - Not committed or deployed.
+
+### [2026-12-07 15:00:00 +03:00] — Claude Opus 5.5 / Claude Code (Breadcrumbs and first industry page)
+
+- **Timestamp:** 2026-12-07T15:00:00+03:00
+- **Model / Assistant:** Claude Opus 5.5 (Claude Code)
+- **Role:** SEO / Lead Engineer
+- **Task / Scope:** SEO-BRIEF.md §3 breadcrumbs and §2.2 industry pages.
+- **Files Modified / Created:**
+  - `components/seo/breadcrumbs.tsx` (Created — `Breadcrumbs` + `breadcrumbSchema()`), `app/globals.css` (`.breadcrumbs`)
+  - `components/services/service-page.tsx` (visible crumbs; `basePath` prop for `/industries`; related links resolve services or industries)
+  - `content/industries.ts`, `app/industries/[slug]/page.tsx` (Created — `dynamicParams = false`)
+  - `components/work/case-study-page.tsx` (crumbs replace the back link; "Services used" also lists industries), `content/case-studies/types.ts` (`industries`), `content/case-studies/neighborhood-cocktails.ts`
+  - `components/why-malaika/why-malaika-page.tsx` (crumbs + BreadcrumbList schema, replacing the eyebrow)
+  - `app/sitemap.ts`, `app/llms.txt/route.ts`, `components/home/home-footer.tsx`, `content/services.ts` (links to the industry page)
+- **Key Decisions & Implementation Details:**
+  - The one industry with real proof is events (Neighborhood Cocktails is a mobile cocktail bar), so the page targets "event business website design Kenya", not restaurants.
+  - No online-shop industry page, to avoid competing with `/services/ecommerce-website-kenya`.
+  - Industry URLs live under `/industries/<keyword-slug>` so later industries share one pattern.
+  - The `.back` style in `work.module.css` is now unused.
+- **Verification & Status:** tsc clean; eslint 0 errors; `pnpm build` passes (55 pages). Dev checks: crumbs and a single BreadcrumbList on 6 page types; JSON-LD parses; the industry page is 200, an unknown slug is 404; sitemap and llms.txt include it; no overflow at 375px. Not committed or deployed.

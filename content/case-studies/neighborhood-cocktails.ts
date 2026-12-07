@@ -5,7 +5,7 @@ const media = "/work/neighborhood-cocktails";
 export const neighborhoodCocktails: CaseStudy = {
   slug: "neighborhood-cocktails",
   title: "Neighborhood Cocktails",
-  seoTitle: "Booking Website for a Nairobi Cocktail Bar",
+  seoTitle: "Nairobi Cocktail Bar Booking Site",
   description:
     "How Malaika Studios built Neighborhood Cocktails, a Nairobi mobile cocktail bar, a website that prices events, takes bookings and follows up automatically.",
   art: "cocktails",
@@ -162,6 +162,7 @@ export const neighborhoodCocktails: CaseStudy = {
     "whatsapp-email-crm-automation",
     "digital-growth-strategy-analytics",
   ],
+  industries: ["event-business-website-design-kenya"],
   system: {
     eyebrow: "05 / Also in the build",
     title: "EVERYTHING ELSE\nTHAT KEEPS IT RUNNING.",

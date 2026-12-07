@@ -8,9 +8,9 @@ const url = absoluteUrl("/pricing");
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Pricing — Website Design, SEO & Digital Marketing in Kenya",
+  title: "Website Design Cost in Kenya: Packages & Prices",
   description:
-    "Fixed-price packages for website design, email marketing, SEO, digital growth and social content, from Nairobi, Kenya. From USD 250, each with a delivery deadline. Get an instant estimate.",
+    "What website design, SEO and marketing cost in Kenya: fixed packages from USD 250, shown in KSh at today's rate, each with a delivery deadline.",
   alternates: { canonical: url },
   keywords: [
     "website design price Kenya",

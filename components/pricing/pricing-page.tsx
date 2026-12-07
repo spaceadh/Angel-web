@@ -25,16 +25,7 @@ function buildJsonLd() {
         priceCurrency: "USD",
         minPrice: String(cfg.usd),
       },
-      offeredBy: {
-        "@type": "LocalBusiness",
-        name: site.name,
-        url: site.url,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Nairobi",
-          addressCountry: "KE",
-        },
-      },
+      offeredBy: { "@id": `${site.url}/#organization` },
     })),
   );
 

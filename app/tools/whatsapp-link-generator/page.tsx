@@ -5,9 +5,9 @@ import { WhatsappLinkGenerator } from "@/components/tools/whatsapp-link-generato
 import { absoluteUrl, defaultOgImage } from "@/lib/site";
 
 const slug = "whatsapp-link-generator";
-const title = "Free WhatsApp Link & QR Code Generator (wa.me) for Kenya";
+const title = "Free WhatsApp Link & QR Code Generator, Kenya";
 const description =
-  "Create a free WhatsApp click-to-chat link with a pre-typed message and a QR code for your Instagram bio, posters, menus and receipts. Works with Kenyan 07 and 01 numbers.";
+  "Make a free wa.me click-to-chat link with a pre-typed message, plus a QR code for your Instagram bio, posters and menus. Works with 07 and 01 numbers.";
 
 export const metadata: Metadata = {
   title,

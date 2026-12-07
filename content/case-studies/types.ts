@@ -76,4 +76,6 @@ export type CaseStudy = {
   };
   /** Slugs from content/services.ts. */
   services?: readonly string[];
+  /** Slugs from content/industries.ts, listed with the services used. */
+  industries?: readonly string[];
 };

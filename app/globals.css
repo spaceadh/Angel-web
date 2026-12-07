@@ -201,3 +201,81 @@ body {
   white-space: nowrap;
   width: 1px;
 }
+
+/* Phone-only WhatsApp + Call bar (components/contact/mobile-contact-bar.tsx). */
+.mobileContactBar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mobileContactBar {
+    background: var(--paper, #fffdf8);
+    border-top: 1px solid rgba(16, 27, 27, 0.12);
+    bottom: 0;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 2fr 1fr;
+    left: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0;
+    z-index: 40;
+  }
+  .mobileContactBar a {
+    align-items: center;
+    border-radius: 999px;
+    display: flex;
+    font-size: 16px;
+    font-weight: 700;
+    gap: 8px;
+    justify-content: center;
+    min-height: 48px;
+    text-decoration: none;
+  }
+  .mobileContactWa {
+    background: #16b88a;
+    color: #fff;
+  }
+  .mobileContactCall {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .consentBanner {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Shared breadcrumb trail (components/seo/breadcrumbs.tsx). */
+.breadcrumbs {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 24px;
+  text-transform: uppercase;
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+}
+.breadcrumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumbs a:hover {
+  color: var(--ink);
+}
+.breadcrumbs [aria-current] {
+  color: var(--ink);
+}

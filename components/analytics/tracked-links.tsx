@@ -46,6 +46,24 @@ export function TrackedEmailLink({
   );
 }
 
+export function TrackedPhoneLink({ placement, onClick, ...props }: Props) {
+  return (
+    <a
+      {...props}
+      href={`tel:${site.phone}`}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented)
+          trackEvent("phone_click", {
+            ...getPageContext(),
+            lead_channel: "phone",
+            cta_placement: placement,
+          });
+      }}
+    />
+  );
+}
+
 const matchSourceKey = "malaika-match-source";
 
 /**

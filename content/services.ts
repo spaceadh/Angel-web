@@ -21,6 +21,8 @@ export type Service = {
   caseStudies: readonly string[];
   faqs: readonly [string, string][];
   keywords: readonly string[];
+  /** Service slugs linked under "Part of the Malaika system" (2–4). */
+  related?: readonly string[];
 };
 
 export const services: readonly Service[] = [
@@ -89,6 +91,12 @@ export const services: readonly Service[] = [
       "website development Kenya",
       "web design for growing businesses",
     ],
+    related: [
+      "website-redesign-kenya",
+      "ecommerce-website-kenya",
+      "event-business-website-design-kenya",
+      "website-maintenance-hosting-kenya",
+    ],
   },
   {
     slug: "ecommerce-website-kenya",
@@ -152,6 +160,11 @@ export const services: readonly Service[] = [
       "M-Pesa checkout website",
       "WhatsApp ordering website",
     ],
+    related: [
+      "mpesa-integration",
+      "website-design-development",
+      "whatsapp-email-crm-automation",
+    ],
   },
   {
     slug: "brand-identity-digital-design",
@@ -213,6 +226,11 @@ export const services: readonly Service[] = [
       "branding agency Nairobi",
       "brand identity design Kenya",
       "digital design studio Africa",
+    ],
+    related: [
+      "website-design-development",
+      "website-redesign-kenya",
+      "digital-growth-strategy-analytics",
     ],
   },
   {
@@ -276,6 +294,11 @@ export const services: readonly Service[] = [
       "CRM setup Nairobi",
       "email marketing automation Kenya",
     ],
+    related: [
+      "custom-software-web-app-development",
+      "ecommerce-website-kenya",
+      "digital-growth-strategy-analytics",
+    ],
   },
   {
     slug: "digital-growth-strategy-analytics",
@@ -337,6 +360,284 @@ export const services: readonly Service[] = [
       "digital marketing strategy Nairobi",
       "SEO services Kenya",
       "growth marketing agency Nairobi",
+    ],
+    related: [
+      "website-design-development",
+      "website-redesign-kenya",
+      "whatsapp-email-crm-automation",
+    ],
+  },
+  {
+    slug: "website-redesign-kenya",
+    title: "Website redesign",
+    heading: "Website redesign in Kenya",
+    seoTitle: "Website Redesign Services in Kenya",
+    description:
+      "Website redesign in Kenya for businesses whose site looks dated or brings in nothing. We rebuild it, keep your Google rankings with redirects, and add WhatsApp.",
+    hero: "Keep what works. Rebuild the rest.",
+    introduction:
+      "A website redesign replaces a slow, dated or confusing site with one that explains what you do and gets people to call, book, buy or message you. We start from what your current site already does well, so you don't lose the visitors and Google rankings you have.",
+    audience:
+      "A redesign is for businesses that already have a website but are embarrassed to share it, can't update it themselves, or get visits and no enquiries. It also fits companies that have changed what they sell and whose site still describes the old business.",
+    outcomes: [
+      "A review of your current site, search traffic and enquiries",
+      "New design and structure built around what customers ask",
+      "Old pages redirected so links and rankings carry over",
+      "Analytics and a direct path to WhatsApp or email",
+    ],
+    process: [
+      [
+        "Review what you have",
+        "We look at your pages, what people search to find you and where enquiries come from, and decide what to keep.",
+      ],
+      [
+        "Rebuild",
+        "We redesign the structure and pages around what customers need to know before they contact you.",
+      ],
+      [
+        "Move over safely",
+        "Every old address that matters redirects to its new page, and we check Search Console after launch.",
+      ],
+    ],
+    // TODO: owner to confirm redesigns use the website package prices.
+    pricing: ["website"],
+    caseStudies: [],
+    faqs: [
+      [
+        "How much does a website redesign cost in Kenya?",
+        "A redesign is priced like a new website, because the site is rebuilt. Packages start at {from:website}, depending on the number of pages and what it connects to. The free estimate tool gives you a range in about two minutes.",
+      ],
+      [
+        "Will a redesign hurt my Google rankings?",
+        "It can if old page addresses stop working. We list the pages that get visits or links and redirect each one to its new page, so search engines and old links follow the move.",
+      ],
+      [
+        "When should I redesign my website?",
+        "When it looks wrong on phones, you can't update it, it's slow, or it gets visitors but no calls or messages. If customers ask questions your site should already answer, it's time.",
+      ],
+      [
+        "Can you keep my domain and email?",
+        "Yes. Your domain and business email stay as they are. We only change where the website is hosted if that helps, and we plan the switch so the site doesn't go down.",
+      ],
+      [
+        "Can I update the new site myself?",
+        "Yes. If you need to change text, prices or photos often, we set up a simple way for you to edit them without touching code.",
+      ],
+    ],
+    keywords: [
+      "website redesign Kenya",
+      "revamp website Nairobi",
+      "website makeover Kenya",
+    ],
+    related: [
+      "website-design-development",
+      "website-maintenance-hosting-kenya",
+      "digital-growth-strategy-analytics",
+    ],
+  },
+  {
+    slug: "mpesa-integration",
+    title: "M-Pesa integration",
+    heading: "M-Pesa integration for websites",
+    seoTitle: "M-Pesa Integration for Websites: STK Push & Daraja",
+    description:
+      "M-Pesa integration for Kenyan websites and apps: STK Push prompts via Safaricom's Daraja API, Till and Paybill checkouts, and automatic payment confirmation.",
+    hero: "Get paid where your customers already pay.",
+    introduction:
+      "M-Pesa integration lets customers pay on your website or app from their phone. With STK Push, the customer types their number, gets a prompt on their phone, enters their PIN, and your system records the payment automatically.",
+    audience:
+      "It's for Kenyan online shops, booking sites, schools, membership and subscription businesses, and web apps that take payments, from first-time sellers to teams tired of checking M-Pesa messages by hand.",
+    outcomes: [
+      "STK Push payment prompts using Safaricom's Daraja API",
+      "Till or Paybill details at checkout for simple sites",
+      "Automatic confirmation of each payment in your system",
+      "Receipts, order updates or wallet top-ups after payment",
+    ],
+    process: [
+      [
+        "Choose the setup",
+        "We check whether you have a Till or Paybill and pick the simplest way to take payment for what you sell.",
+      ],
+      [
+        "Build and test",
+        "We connect Daraja, test payments in Safaricom's sandbox, and handle failed, cancelled and duplicate payments.",
+      ],
+      [
+        "Go live",
+        "We help you through Safaricom's go-live approval and watch the first real payments.",
+      ],
+    ],
+    pricing: [],
+    caseStudies: ["kumbusha"],
+    faqs: [
+      [
+        "How do I add M-Pesa payments to my website?",
+        "The simplest way is to show your Till or Paybill number at checkout. For automatic payments, we connect Safaricom's Daraja API so customers get an STK Push prompt on their phone and your site confirms the payment by itself.",
+      ],
+      [
+        "What do I need for M-Pesa STK Push?",
+        "A registered Till or Paybill in your business name, an account on Safaricom's Daraja developer portal, and Safaricom's approval to go live. We help with the developer side and the go-live request.",
+      ],
+      [
+        "How much does M-Pesa integration cost?",
+        "It's quoted per project, because a checkout on an existing site and payments inside a new app are different jobs. Safaricom also charges its own transaction fees, which our M-Pesa charges calculator shows.",
+      ],
+      [
+        "Have you built M-Pesa payments before?",
+        "Yes. Kumbusha, a web app we built, lets companies top up their message credits with an M-Pesa STK Push prompt from the dashboard, and credits their wallet when the payment is confirmed.",
+      ],
+      [
+        "Can you add M-Pesa to a WordPress or Shopify site?",
+        "Often, yes, through a plugin or app plus your Daraja details. We'll tell you after looking at your site whether a plugin is enough or a custom connection is better.",
+      ],
+    ],
+    keywords: [
+      "M-Pesa integration website",
+      "Daraja API integration Kenya",
+      "STK push integration",
+      "Lipa na M-Pesa website",
+    ],
+    related: [
+      "ecommerce-website-kenya",
+      "custom-software-web-app-development",
+      "website-design-development",
+    ],
+  },
+  {
+    slug: "website-maintenance-hosting-kenya",
+    title: "Website maintenance & hosting",
+    heading: "Website maintenance and hosting in Kenya",
+    seoTitle: "Website Maintenance & Hosting in Kenya",
+    description:
+      "Website maintenance and hosting in Kenya: security updates, backups, small content changes and domain renewals handled, so your site stays up and current.",
+    hero: "Your website, looked after.",
+    introduction:
+      "Website maintenance means someone keeps your site secure, online and up to date after launch. We handle the updates, hosting and small changes, so you don't find out from a customer that your site is down or out of date.",
+    audience:
+      "It's for businesses that rely on their website for enquiries or sales but don't have anyone in-house to look after it, including sites we didn't build.",
+    // TODO: owner to confirm exactly what each care plan includes.
+    outcomes: [
+      "Hosting set up and looked after",
+      "Security updates applied when they're released",
+      "Backups and domain renewals kept on track",
+      "Small text, price and photo changes each month",
+    ],
+    process: [
+      [
+        "Check the site",
+        "We review where your site is hosted, what it runs on and what's out of date.",
+      ],
+      [
+        "Fix and secure",
+        "We apply missing updates, set up backups and make sure the domain and certificate won't lapse.",
+      ],
+      [
+        "Look after it",
+        "Each month we keep it updated and make the small changes you send us.",
+      ],
+    ],
+    pricing: [],
+    caseStudies: [],
+    faqs: [
+      [
+        "What does website maintenance include?",
+        "Hosting, security updates, backups, domain and certificate renewals, and small content changes. The aim is that your site stays online, safe and accurate without you thinking about it.",
+      ],
+      [
+        "How much does website maintenance cost in Kenya?",
+        "It depends on the size of the site and how often it changes, so we quote a monthly amount after looking at it. Message us on WhatsApp with your website address.",
+      ],
+      [
+        "Can you maintain a website you didn't build?",
+        "Yes. We review it first so we know what it runs on and what needs fixing before we take it on.",
+      ],
+      [
+        "Where will my website be hosted?",
+        "On reliable cloud hosting that suits how your site is built. We keep your domain in your own name so you always control it.",
+      ],
+      [
+        "What happens if my site goes down?",
+        "Message us on WhatsApp and we'll investigate and get it back up as quickly as possible.",
+      ],
+    ],
+    keywords: [
+      "website maintenance Kenya",
+      "web hosting Kenya",
+      "website support Nairobi",
+    ],
+    related: [
+      "website-redesign-kenya",
+      "website-design-development",
+      "digital-growth-strategy-analytics",
+    ],
+  },
+  {
+    slug: "custom-software-web-app-development",
+    title: "Custom software & web apps",
+    heading: "Custom software development in Kenya",
+    seoTitle: "Custom Software & Web App Development in Kenya",
+    description:
+      "Custom software and web app development in Kenya: dashboards, CRMs, booking systems and SaaS products with WhatsApp messaging and M-Pesa payments built in.",
+    hero: "Software shaped around how you work.",
+    introduction:
+      "Custom software is a system built for your business instead of bending your work around an off-the-shelf tool. We build web apps that run in the browser and on phones: dashboards, client records, bookings, reminders and payments.",
+    audience:
+      "It's for Kenyan businesses running on spreadsheets and WhatsApp groups, founders with a product idea who need a working first version, and teams whose tools don't talk to each other.",
+    outcomes: [
+      "Web apps with secure logins and roles",
+      "WhatsApp, SMS and email messaging built in",
+      "M-Pesa payments and wallet credits",
+      "Scheduled jobs and reminders that run on their own",
+    ],
+    process: [
+      [
+        "Map the work",
+        "We sit with the people who'll use it and map what happens today, step by step.",
+      ],
+      [
+        "Build the first version",
+        "We build the smallest version that does the job end to end, then put it in front of real users.",
+      ],
+      [
+        "Grow it",
+        "We add what users ask for, in small releases you can see and test.",
+      ],
+    ],
+    pricing: [],
+    caseStudies: ["kumbusha"],
+    faqs: [
+      [
+        "How much does custom software cost in Kenya?",
+        "It's quoted per project after we map what it needs to do. A focused first version costs far less than a full system, which is why we usually start there.",
+      ],
+      [
+        "What have you built?",
+        "Kumbusha, a web app that reminds managers on WhatsApp before staff birthdays and work anniversaries, with M-Pesa wallet top-ups. Tena, a client and booking CRM, runs on the same engine.",
+      ],
+      [
+        "Do you build mobile apps?",
+        // TODO: owner to confirm native mobile app development is offered.
+        "Yes. Most of our apps are web apps that work on any phone and can be installed on the home screen, which is faster and cheaper to build. When an app needs to be in the Play Store or App Store, we plan for that from the start.",
+      ],
+      [
+        "Custom software or an off-the-shelf tool?",
+        "If an existing tool does 90% of what you need, use it. Custom software makes sense when your process is what sets you apart, or when you're paying for several tools that don't connect.",
+      ],
+      [
+        "Who owns the code?",
+        "You do, once the project is paid for. We agree hosting and support in writing so you're never locked in.",
+      ],
+    ],
+    keywords: [
+      "software development company Kenya",
+      "custom software Nairobi",
+      "web app development Kenya",
+      "CRM development Kenya",
+    ],
+    related: [
+      "mpesa-integration",
+      "whatsapp-email-crm-automation",
+      "website-design-development",
     ],
   },
 ];

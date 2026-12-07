@@ -8,9 +8,9 @@ import styles from "@/components/tools/tools.module.css";
 import { tools } from "@/lib/tools";
 import { absoluteUrl, defaultOgImage, site } from "@/lib/site";
 
-const title = "Free Business Tools for Kenya: M-Pesa, WhatsApp & Website Costs";
+const title = "Free Business Tools for Kenya: M-Pesa & WhatsApp";
 const description =
-  "Free tools for Kenyan businesses: a WhatsApp link and QR code generator, plus calculators for M-Pesa charges, WhatsApp Business API costs and website prices.";
+  "Free tools for Kenyan businesses: a WhatsApp link and QR code generator, plus calculators for M-Pesa charges and WhatsApp Business API costs.";
 
 export const metadata: Metadata = {
   title,

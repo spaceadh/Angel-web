@@ -27,16 +27,31 @@ const journey = ["DISCOVER", "UNDERSTAND", "TRUST", "CONTACT", "BUY", "RETURN"];
 const whatsappLink = "https://wa.me/254745474586";
 
 import { HomeNavigation } from "@/components/home/home-navigation";
+import { JsonLd } from "@/components/seo/json-ld";
+import { Breadcrumbs, breadcrumbSchema } from "@/components/seo/breadcrumbs";
+import { site } from "@/lib/site";
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "What we do", href: "/what-we-do" },
+  { name: "Why Malaika", href: "/what-we-do/why-malaika" },
+];
 
 export function WhyMalaikaPage() {
   return (
     <div className={styles.page}>
       <HomeNavigation />
       <main>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            ...breadcrumbSchema(crumbs, site.url),
+          }}
+        />
         <section className={`${styles.container} ${styles.hero}`}>
           <div className={styles.heroGrid}>
             <div>
-              <div className={styles.eyebrow}>Why Malaika</div>
+              <Breadcrumbs items={crumbs} />
               <h1 className={styles.display}>WHY MALAIKA?</h1>
               <p className={styles.heroCopy}>
                 <strong>

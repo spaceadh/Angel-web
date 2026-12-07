@@ -8,7 +8,9 @@ import logoIcon from "@/assets/malaika-logo-icon.svg";
 import visual from "@/assets/why-malaika-image.webp";
 import type { CaseStudy, CaseStudyCard } from "@/content/case-studies";
 import { services as allServices } from "@/content/services";
+import { industries as allIndustries } from "@/content/industries";
 import { CaseMedia } from "./case-media";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { Footer } from "./our-work-page";
 import styles from "./work.module.css";
 
@@ -49,18 +51,34 @@ export function CaseStudyPage({ caseStudy }: { caseStudy: CaseStudy }) {
     system,
     walkthrough,
   } = caseStudy;
-  const usedServices = (caseStudy.services ?? []).flatMap(
-    (slug) => allServices.find((service) => service.slug === slug) ?? [],
-  );
+  const usedServices = [
+    ...(caseStudy.services ?? []).flatMap((slug) =>
+      allServices
+        .filter((service) => service.slug === slug)
+        .map((service) => ({ ...service, href: `/services/${slug}` })),
+    ),
+    ...(caseStudy.industries ?? []).flatMap((slug) =>
+      allIndustries
+        .filter((industry) => industry.slug === slug)
+        .map((industry) => ({ ...industry, href: `/industries/${slug}` })),
+    ),
+  ];
 
   return (
     <div className={styles.page}>
       <main>
         <section className={styles.caseHero}>
           <div className={styles.container}>
-            <Link className={styles.back} href="/our-work">
-              ← &nbsp; Back to Our Work
-            </Link>
+            <Breadcrumbs
+              items={[
+                { name: "Home", href: "/" },
+                { name: "Our work", href: "/our-work" },
+                {
+                  name: caseStudy.title,
+                  href: `/our-work/work/${caseStudy.slug}`,
+                },
+              ]}
+            />
             <div className={styles.caseLayout}>
               <div>
                 <span className={styles.pill}>{hero.pill}</span>
@@ -208,7 +226,7 @@ export function CaseStudyPage({ caseStudy }: { caseStudy: CaseStudy }) {
               <ul>
                 {usedServices.map((service) => (
                   <li key={service.slug}>
-                    <Link href={`/services/${service.slug}`}>
+                    <Link href={service.href}>
                       <strong>{service.title}</strong>
                       <span>{service.heading} →</span>
                     </Link>

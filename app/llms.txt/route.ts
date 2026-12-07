@@ -1,5 +1,6 @@
 import { caseStudies } from "@/content/case-studies";
 import { fillPrices, services } from "@/content/services";
+import { industries } from "@/content/industries";
 import { getAllPosts } from "@/lib/blog";
 import { OFFERINGS, startingPrice } from "@/lib/pricing";
 import { absoluteUrl, site } from "@/lib/site";
@@ -28,6 +29,10 @@ Instant project estimate: ${absoluteUrl("/match")}
 ## Services
 
 ${services.map((service) => `- [${service.title}](${absoluteUrl(`/services/${service.slug}`)}): ${fillPrices(service.description)}`).join("\n")}
+
+## Industries
+
+${industries.map((industry) => `- [${industry.title}](${absoluteUrl(`/industries/${industry.slug}`)}): ${fillPrices(industry.description)}`).join("\n")}
 
 ## Pricing (US dollars, published)
 

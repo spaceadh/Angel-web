@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { ConsentAndAnalytics } from "@/components/analytics/consent-and-analytics";
+import { MobileContactBar } from "@/components/contact/mobile-contact-bar";
 import { AnalyticsPageViews } from "@/components/analytics/page-views";
 import { JsonLd } from "@/components/seo/json-ld";
 import { startingPrice } from "@/lib/pricing";
@@ -163,6 +164,7 @@ export default function RootLayout({
         />
         {children}
         <AnalyticsPageViews />
+        <MobileContactBar />
         <ConsentAndAnalytics />
         {/* Ahrefs Web Analytics: cookieless visit counts, so it runs without
             the consent banner (see /privacy). */}

@@ -7,7 +7,7 @@ export const kumbusha: CaseStudy = {
   title: "Kumbusha",
   seoTitle: "WhatsApp Reminder Platform for Kenyan Teams",
   description:
-    "How Malaika Studios built Kumbusha, a WhatsApp reminder platform that nudges Kenyan managers before staff birthdays and work anniversaries, plus Tena CRM on the same engine.",
+    "How Malaika Studios built Kumbusha, a web app that reminds Kenyan managers on WhatsApp before staff birthdays and work anniversaries.",
   art: "kumbusha",
   hero: {
     pill: "Web app · WhatsApp automation",
@@ -118,7 +118,11 @@ export const kumbusha: CaseStudy = {
       },
     ],
   },
-  services: ["whatsapp-email-crm-automation", "website-design-development"],
+  services: [
+    "custom-software-web-app-development",
+    "mpesa-integration",
+    "whatsapp-email-crm-automation",
+  ],
   system: {
     eyebrow: "04 / Also in the build",
     title: "WHAT ELSE\nIT DOES.",

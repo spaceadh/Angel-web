@@ -4,6 +4,7 @@ import { getAllPosts } from "@/lib/blog";
 import { BLOG_SERIES } from "@/lib/blog-series";
 import { absoluteUrl } from "@/lib/site";
 import { services } from "@/content/services";
+import { industries } from "@/content/industries";
 import { tools } from "@/lib/tools";
 
 // Re-check every 15 minutes so scheduled posts appear at their publish time.
@@ -19,9 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/our-work",
     "/contact",
+    "/privacy",
     "/blog",
     ...Object.keys(BLOG_SERIES).map((key) => `/blog/series/${key}`),
     ...services.map(({ slug }) => `/services/${slug}`),
+    ...industries.map(({ slug }) => `/industries/${slug}`),
     "/tools",
     ...tools.map(({ slug }) => `/tools/${slug}`),
     ...caseStudies.map(({ slug }) => `/our-work/work/${slug}`),

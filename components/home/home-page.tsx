@@ -121,10 +121,11 @@ export function HomePage() {
       <main id="home">
         <section className={`${styles.container} ${styles.hero}`}>
           <div className={styles.heroCopy}>
-            <div className={styles.eyebrow}>
-              Web design &amp; automation studio, Nairobi
-            </div>
+            {/* The keyword line sits inside the H1 so search engines read it as the page topic. */}
             <h1 className={styles.heroTitle}>
+              <span className={`${styles.eyebrow} ${styles.heroKeyword}`}>
+                Web design company in Nairobi, Kenya
+              </span>
               <span className={styles.heroLine}>WE BUILD</span>
               <span className={styles.heroLine}>THE WEBSITE,</span>
               <span className={styles.heroLine}>AND EVERYTHING</span>
@@ -206,7 +207,8 @@ export function HomePage() {
               <CaseMedia
                 media={{
                   src: "/work/beads-world-africa/design-your-own.mp4",
-                  poster: "/work/beads-world-africa/design-your-own-poster.webp",
+                  poster:
+                    "/work/beads-world-africa/design-your-own-poster.webp",
                   alt: "Beads World Africa bracelet builder on a phone, ending in Send on WhatsApp",
                   device: "phone",
                   width: 664,

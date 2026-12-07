@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { MalaikaMatchFlow } from "@/components/match/malaika-match-flow";
 
 export const metadata: Metadata = {
-  title: "Instant Project Estimate — Website & Marketing Costs in Kenya",
+  title: "Instant Website & Marketing Cost Estimate, Kenya",
   description:
-    "Answer a few quick questions and get an instant scope and price estimate for your website, branding, SEO or marketing project in Kenya — with three tailored options.",
+    "Answer a few quick questions and get an instant price estimate for your website, branding, SEO or marketing project in Kenya, with three options.",
   alternates: { canonical: "/match" },
 };
 

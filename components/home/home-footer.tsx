@@ -5,6 +5,10 @@ import logoIcon from "@/assets/malaika-logo-icon.svg";
 import styles from "./home-page.module.css";
 import { FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa6";
 import { site } from "@/lib/site";
+import {
+  TrackedEmailLink,
+  TrackedPhoneLink,
+} from "@/components/analytics/tracked-links";
 
 export function HomeFooter() {
   return (
@@ -30,7 +34,11 @@ export function HomeFooter() {
             We build the website, and everything behind it.
           </div>
           <div className={styles.footerContact}>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <TrackedEmailLink>{site.email}</TrackedEmailLink>
+            <br />
+            <TrackedPhoneLink placement="footer">
+              +254 745 474 586
+            </TrackedPhoneLink>
             <br />
             Nairobi / Remote / Global
           </div>
@@ -41,6 +49,17 @@ export function HomeFooter() {
           <Link href="/services/brand-identity-digital-design">Branding</Link>
           <Link href="/services/whatsapp-email-crm-automation">Automation</Link>
           <Link href="/services/digital-growth-strategy-analytics">Growth</Link>
+          <Link href="/services/website-redesign-kenya">Redesign</Link>
+          <Link href="/services/mpesa-integration">M-Pesa</Link>
+          <Link href="/services/custom-software-web-app-development">
+            Software
+          </Link>
+          <Link href="/services/website-maintenance-hosting-kenya">
+            Maintenance
+          </Link>
+          <Link href="/industries/event-business-website-design-kenya">
+            Event businesses
+          </Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/tools">Free tools</Link>
